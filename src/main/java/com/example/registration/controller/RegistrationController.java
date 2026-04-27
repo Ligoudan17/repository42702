@@ -97,4 +97,12 @@ public class RegistrationController {
         registrationService.initStockCache(activityId);
         return Result.success();
     }
+
+    @Operation(summary = "同步库存（从数据库同步到Redis，管理员）")
+    @PostMapping("/admin/activities/{activityId}/sync-stock")
+    @PreAuthorize("hasRole('ADMIN')")
+    public Result<Void> syncStockFromDatabase(@PathVariable Long activityId) {
+        registrationService.syncStockFromDatabase(activityId);
+        return Result.success();
+    }
 }
